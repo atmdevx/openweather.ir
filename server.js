@@ -20,16 +20,6 @@ const staticAssetOptions = {
   },
 };
 
-app.use(
-  '/vendor/flaticon',
-  express.static(
-    path.join(__dirname, 'node_modules/@flaticon/flaticon-uicons/css'),
-    {
-      ...staticAssetOptions,
-      maxAge: '7d',
-    }
-  )
-);
 app.use(express.static(path.join(__dirname, 'public'), staticAssetOptions));
 app.use(express.static(__dirname, { index: 'index.html', ...staticAssetOptions }));
 
