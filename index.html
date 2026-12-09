@@ -4,135 +4,174 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!--  
-    - primary meta tags
-  -->
   <title>openweather</title>
   <meta name="title" content="openweather">
   <meta name="description" content="openweather is a weather app made by alireza tahriri">
-  <!-- 
-    - favicon 
-  -->
-  <link rel="shortcut icon" href="./assets/images/favicon.png" type="image/svg+xml">
-  <!-- 
-    - goolge font
-  -->
+  <meta property="og:title" content="openweather">
+  <meta property="og:description" content="openweather is a weather app made by alireza tahriri">
+
+  <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
-  <!-- 
-    - custom css link
-  -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/vendor/flaticon/regular/rounded.css">
+  <link rel="stylesheet" href="/vendor/flaticon/solid/rounded.css">
   <link rel="stylesheet" href="./assets/css/style.css">
-  <!-- 
-    - custom js link
-  -->
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("ow-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+        var lang = localStorage.getItem("ow-lang") === "fa" ? "fa" : "en";
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+      } catch (e) {}
+    })();
+  </script>
+
   <script src="./assets/js/app.js" type="module"></script>
   <script src="./assets/js/route.js" type="module"></script>
 </head>
 
 <body>
+  <div class="app-shell">
 
-  <!-- 
-    - #HEADER
-  -->
-
-  <header class="header">
-    <div class="container" data-container>
-
-      <a href="#/weather?lat=51.5073219&lon=-0.1276474" class="logo">
-        <img src="./assets/images/logo.png" width="364" height="58" alt="logo">
+    <!-- Slim Left Navigation Rail -->
+    <aside class="side-rail" aria-label="Dashboard navigation">
+      <a href="#/weather?lat=51.5073219&lon=-0.1276474" class="rail-brand" aria-label="OpenWeather Home">
+        <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+          <path d="M11 26h15a6 6 0 0 0 1-11.9A8 8 0 0 0 11.4 12a5.5 5.5 0 0 0-.4 14Z" fill="#f97316" />
+          <circle cx="15" cy="11" r="4" fill="#fb923c" opacity="0.85" />
+        </svg>
       </a>
 
-      <div class="search-view" data-search-view>
-        <div class="search-wrapper">
-          <input type="search" name="search" placeholder="Search city..." autocomplete="off" class="search-field"
-            data-search-field>
-          <span class="m-icon leading-icon">search</span>
-          <button class="icon-btn leading-icon has-state" aria-label="close search" data-search-toggler>
-            <span class="m-icon">arrow_back</span>
-          </button>
-        </div>
-
-        <div class="search-result" data-search-result></div>
-      </div>
-
-      <div class="header-actions">
-
-        <button class="icon-btn has-state" aria-label="open search" data-search-toggler>
-          <span class="m-icon">search</span>
+      <nav class="rail-nav" aria-label="Sections">
+        <button type="button" class="rail-btn active" data-rail-target="top" aria-label="Overview" title="Overview">
+          <i class="fi fi-rr-apps" aria-hidden="true"></i>
         </button>
+        <button type="button" class="rail-btn" data-rail-target="map" aria-label="Weather Map" title="Weather Map">
+          <i class="fi fi-rr-globe" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="rail-btn" data-rail-target="hourly" aria-label="Today's Temperature" title="Today's Temperature">
+          <i class="fi fi-rr-chart-line-up" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="rail-btn" data-rail-target="forecast" aria-label="5-Day Forecast" title="5-Day Forecast">
+          <i class="fi fi-rr-calendar" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="rail-btn" data-rail-target="air" aria-label="Air Quality & Solar" title="Air Quality & Solar">
+          <i class="fi fi-rr-wind" aria-hidden="true"></i>
+        </button>
+      </nav>
 
-        <a href="#/current-location" class="btn-primary has-state" data-current-location-btn>
-          <span class="m-icon">my_location</span>
-
-          <span class="span">Current Location</span>
-        </a>
+      <div class="rail-bottom">
+        <button type="button" class="rail-btn" data-rail-refresh aria-label="Refresh weather" title="Refresh weather">
+          <i class="fi fi-rr-refresh" aria-hidden="true"></i>
+        </button>
       </div>
+    </aside>
 
-    </div>
-  </header>
+    <!-- Main Content Workspace -->
+    <div class="app-content">
 
-  <main>
-    <article class="container">
+      <header class="header">
+        <div class="header-inner">
+          <div class="header-brand-zone">
+            <a href="#/weather?lat=51.5073219&lon=-0.1276474" class="brand" aria-label="OpenWeather Home">
+              <img src="/assets/aistudio/logo_ebe87622.png" width="160" height="26" alt="OpenWeather" class="brand-logo">
+            </a>
+            <p class="header-context" data-header-context>Global Weather Overview</p>
+          </div>
 
-      <div class="content-left">
-        <!-- 
-          - #CURRENT WEATHER
-        -->
+          <div class="search-view" data-search-view>
+            <div class="search-wrapper">
+              <input type="search" name="search" placeholder="Search city, region, or postal code..." autocomplete="off"
+                aria-label="Search city" class="search-field" data-search-field>
+              <i class="fi fi-rr-search search-trailing-icon" aria-hidden="true"></i>
+              <button type="button" class="icon-btn search-close-btn" aria-label="Close search" data-search-toggler>
+                <i class="fi fi-rr-arrow-left" aria-hidden="true"></i>
+              </button>
+            </div>
 
-        <section class="section current-weather" aria-label="current weather" data-current-weather></section>
+            <div class="search-result" data-search-result></div>
+          </div>
 
-        <!-- 
-          - #FORECAST
-        -->
+          <div class="header-actions">
+            <button type="button" class="icon-btn search-open-btn" aria-label="Open search" data-search-toggler>
+              <i class="fi fi-rr-search" aria-hidden="true"></i>
+            </button>
 
-        <section class="section forecast" aria-labelledby="forecast" data-5-day-forecast></section>
-      </div>
+            <div class="unit-switch lang-switch" role="group" aria-label="Language">
+              <button type="button" class="unit-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+              <button type="button" class="unit-btn" data-lang-btn="fa" aria-pressed="false">فا</button>
+            </div>
 
-      <div class="content-right">
-        <!-- 
-          - #HIGHLIGHTS
-        -->
+            <div class="unit-switch" role="group" aria-label="Temperature unit">
+              <button type="button" class="unit-btn active" data-unit-btn="metric" aria-pressed="true">°C</button>
+              <button type="button" class="unit-btn" data-unit-btn="imperial" aria-pressed="false">°F</button>
+            </div>
 
-        <section class="section highlights" aria-labelledby="highlights-label" data-highlights></section>
+            <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" data-theme-toggle>
+              <i class="fi fi-rr-moon" data-theme-icon aria-hidden="true"></i>
+            </button>
 
-        <!-- 
-          - #HOURLY FORECAST
-        -->
+            <button type="button" class="btn-primary" data-current-location-btn aria-label="Use current location">
+              <i class="fi fi-rr-location-crosshairs" aria-hidden="true"></i>
+              <span class="btn-label">Current Location</span>
+            </button>
+          </div>
+        </div>
+      </header>
 
-        <section class="section hourly-forecast" aria-labelledby="hourly forecast" data-hourly-forecast></section>
+      <main class="main-shell" id="top">
+        <!-- Row 1: Current Weather Hero + Interactive World Weather Map -->
+        <section class="bento-top-row" aria-label="Primary weather overview">
+          <div class="hero-slot" data-current-weather></div>
+          <div class="map-slot" id="map" data-world-map></div>
+        </section>
 
-        <!-- 
-          - FOOTER
-        -->
+        <!-- Row 2: Quick Cities + Dark Air Card | Today's Temp Curve | Tomorrow Spotlight -->
+        <section class="bento-mid-row" aria-label="Daily breakdown">
+          <div class="quick-stack" data-quick-stack></div>
+          <div class="hourly-slot" id="hourly" data-hourly-forecast></div>
+          <div class="tomorrow-slot" data-tomorrow-card></div>
+        </section>
+
+        <!-- Row 3: 5-Day Forecast & Atmospheric Telemetry -->
+        <section class="bento-extended-row" id="forecast" aria-label="Extended forecast and telemetry">
+          <div class="forecast-slot" data-5-day-forecast></div>
+          <div class="highlights-slot" id="air" data-highlights></div>
+        </section>
 
         <footer class="footer">
-          <p class="body-3">Copyright 2025 alirezatahriri. All Rights Reserved.</p>
-          <p class="body-3">
-            Powered By <a href="https://openweathermap.org/api" title="Free OpenWeather Api" target="_blank">
-              <img src="./assets/images/openweather.png" loading="lazy" width="150" height="150" alt="OpenWeather">
-            </a>
-          </p>
+          <p class="footer-copy" data-footer-copy>© 2025 Alireza Tahriri. All Rights Reserved.</p>
+          <a href="https://openweathermap.org/api" class="footer-link" data-footer-link target="_blank" rel="noopener noreferrer">OpenWeather API</a>
         </footer>
-      </div>
 
-      <div class="loading" data-loading></div>
+        <div class="loading" data-loading aria-live="polite" aria-label="Loading weather data">
+          <div class="loading-spinner"></div>
+          <p class="loading-text" data-loading-text>Fetching atmospheric data...</p>
+        </div>
 
-    </article>
-  </main>
+        <div class="toast" data-toast role="status" aria-live="polite"></div>
+      </main>
 
-  <!-- 
-    - #404 Section
-  -->
+    </div>
+  </div>
 
   <section class="error-content" data-error-content>
-    <h2 class="heading">404</h2>
-    <p class="body-1">Page not found!</p>
-
-    <a href="#/weather?lat=51.5073219&lon=-0.1276474" class="btn-primary">
-      <span class="span">Go Home</span>
-    </a>
+    <div class="error-card">
+      <i class="fi fi-rr-cloud-disabled error-icon" aria-hidden="true"></i>
+      <h2 class="error-title" data-error-title>404 · Page not found</h2>
+      <p class="error-desc" data-error-desc>We could not find the requested location or weather route.</p>
+      <a href="#/weather?lat=51.5073219&lon=-0.1276474" class="btn-primary">
+        <i class="fi fi-rr-home" aria-hidden="true"></i>
+        <span class="btn-label" data-error-home-label>Back to London</span>
+      </a>
+    </div>
   </section>
 
 </body>
