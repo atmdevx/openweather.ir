@@ -375,10 +375,6 @@ html.dark .brand-logo {
   background-color: #2b3950;
 }
 
-html.dark .btn-primary {
-  border: 1px solid rgba(148, 163, 184, 0.22);
-}
-
 .btn-primary:active {
   transform: scale(0.98);
 }
@@ -615,6 +611,11 @@ html[dir="rtl"] .search-close-btn .fi {
   pointer-events: none;
 }
 
+.hero-sky-clouds svg {
+  width: 100%;
+  height: 100%;
+}
+
 html.dark .hero-sky-clouds {
   opacity: 0.14;
 }
@@ -808,6 +809,11 @@ html.dark .hero-sky-clouds {
   z-index: 4;
 }
 
+.map-hub-marker .hero-weather-art {
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.22));
+}
+
 .map-active-pin {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -986,11 +992,24 @@ html[dir="rtl"] .map-tooltip {
   min-width: 0;
 }
 
+.quick-city-left > div {
+  min-width: 0;
+}
+
+.quick-city-left .hero-weather-art,
+.forecast-cond .hero-weather-art {
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.18));
+}
+
 .quick-city-name {
   font-family: var(--ff-display);
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .quick-city-cond {
@@ -1904,7 +1923,7 @@ html.dark .loading {
     width: 68px;
     flex-shrink: 0;
     background-color: var(--bg-rail);
-    border-right: 1px solid var(--border);
+    border-inline-end: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1991,8 +2010,12 @@ html.dark .loading {
 
   .search-view,
   .search-view.active {
-    all: unset;
     position: relative;
+    inset: auto;
+    opacity: 1;
+    visibility: visible;
+    background-color: transparent;
+    transition: none;
     flex: 1;
     max-width: 420px;
     display: block;

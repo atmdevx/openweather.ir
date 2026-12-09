@@ -876,7 +876,7 @@ const renderWorldMap = ({ currentWeather, locationInfo }) => {
                  class="map-hub-marker"
                  style="left: ${leftPct.toFixed(1)}%; top: ${topPct.toFixed(1)}%"
                  title="${escapeHTML(hubDisplayName)}: ${escapeHTML(metricText)}">
-                <img src="./assets/images/weather_icons/${hub.icon}.png" width="22" height="22" alt="" aria-hidden="true">
+                ${getHeroWeatherSVG(hub.icon, 20)}
                 <span class="tabular-nums">${metricText}</span>
               </a>
             `;
@@ -989,9 +989,7 @@ const renderQuickStack = ({ currentWeather, airPollution }) => {
           return `
           <a href="#/weather?lat=${hub.lat}&lon=${hub.lon}" class="quick-city-card">
             <div class="quick-city-left">
-              <img src="./assets/images/weather_icons/${hub.icon}.png" width="36" height="36" alt="${escapeHTML(
-            hubCond
-          )}">
+              ${getHeroWeatherSVG(hub.icon, 36)}
               <div>
                 <p class="quick-city-name">${escapeHTML(hubName)}</p>
                 <p class="quick-city-cond">${escapeHTML(hubCond)}</p>
@@ -1273,10 +1271,8 @@ const renderFiveDayForecast = ({ forecast, currentWeather }) => {
                   <span class="forecast-date">${day.dateLabel}</span>
                 </div>
 
-                <div class="forecast-cond">
-                  <img src="./assets/images/weather_icons/${day.icon}.png" width="32" height="32" alt="${escapeHTML(
-              day.description
-            )}" title="${escapeHTML(day.description)}" loading="lazy">
+                <div class="forecast-cond" title="${escapeHTML(day.description)}">
+                  ${getHeroWeatherSVG(day.icon, 32)}
                   <span class="forecast-pop tabular-nums">${
                     day.popPct > 0
                       ? `<i class="fi fi-sr-raindrops pop-drop" aria-hidden="true"></i>${n(

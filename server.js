@@ -9,12 +9,29 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
+const noCacheExtensions = /\.(html|css|js|mjs)$/i;
+const staticAssetOptions = {
+  setHeaders(res, filePath) {
+    if (noCacheExtensions.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+    }
+  },
+};
+
 app.use(
   '/vendor/flaticon',
-  express.static(path.join(__dirname, 'node_modules/@flaticon/flaticon-uicons/css'))
+  express.static(
+    path.join(__dirname, 'node_modules/@flaticon/flaticon-uicons/css'),
+    {
+      ...staticAssetOptions,
+      maxAge: '7d',
+    }
+  )
 );
-app.use(express.static(path.join(__dirname, 'public')));
-app.use(express.static(__dirname, { index: 'index.html' }));
+app.use(express.static(path.join(__dirname, 'public'), staticAssetOptions));
+app.use(express.static(__dirname, { index: 'index.html', ...staticAssetOptions }));
 
 app.get('/api/locate', async (req, res) => {
   try {
@@ -67,8 +84,17 @@ app.get('/api/locate', async (req, res) => {
   }
 });
 
-app.use((_req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+app.use((req, res) => {
+  if (
+    req.path.startsWith('/assets/') ||
+    req.path.startsWith('/vendor/') ||
+    req.path.startsWith('/api/') ||
+    /\.[a-z0-9]{1,8}$/i.test(req.path)
+  ) {
+    return res.status(404).type('text/plain').send('Not Found');
+  }
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  return res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.use((err, _req, res, _next) => {
