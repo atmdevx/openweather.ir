@@ -758,9 +758,9 @@ const renderCurrentWeather = ({ currentWeather, locationInfo }) => {
           <p class="hero-temp tabular-nums">${n(
             module.formatTemp(temp, currentUnit)
           )}<span class="hero-deg">${unitLabel}</span></p>
-          <p class="hero-feels tabular-nums">${strings.feelsLike} ${n(
+          <p class="hero-feels tabular-nums">${strings.feelsLike} <span class="bdi-ltr">${n(
     module.formatTemp(feels_like, currentUnit)
-  )}${unitLabel}</p>
+  )}${unitLabel}</span></p>
         </div>
       </div>
 
@@ -989,7 +989,7 @@ const renderQuickStack = ({ currentWeather, airPollution }) => {
           return `
           <a href="#/weather?lat=${hub.lat}&lon=${hub.lon}" class="quick-city-card">
             <div class="quick-city-left">
-              ${getHeroWeatherSVG(hub.icon, 36)}
+              <span class="quick-city-icon">${getHeroWeatherSVG(hub.icon, 26)}</span>
               <div>
                 <p class="quick-city-name">${escapeHTML(hubName)}</p>
                 <p class="quick-city-cond">${escapeHTML(hubCond)}</p>
@@ -1050,7 +1050,7 @@ const renderHourlyOverview = ({ forecast }) => {
 
   if (activeHourlyTab === "temp") {
     values = slices.map((s) => module.formatTemp(s.main.temp, currentUnit));
-    labels = values.map((v) => `${n(v)}°`);
+    labels = values.map((v) => `<span class="bdi-ltr">${n(v)}°</span>`);
     strokeColor = "var(--chart-temp)";
     fillGradId = "gradTodayTemp";
   } else if (activeHourlyTab === "wind") {
@@ -1520,9 +1520,9 @@ const renderHighlights = ({ currentWeather, airPollution }) => {
           temp,
           feels_like,
           currentLang
-        )} · ${strings.feelsLike} ${n(
+        )} · ${strings.feelsLike} <span class="bdi-ltr">${n(
     module.formatTemp(feels_like, currentUnit)
-  )}${unitLabel}</p>
+  )}${unitLabel}</span></p>
       </article>
     </div>
   `;

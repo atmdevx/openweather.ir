@@ -75,8 +75,8 @@ export const getHeroWeatherSVG = (iconCode = "02d", size = 140) => {
         <stop offset="100%" stop-color="#bfdbfe" />
       </linearGradient>
       <linearGradient id="${uid}_moon" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#fef9c3" />
-        <stop offset="100%" stop-color="#eab308" />
+        <stop offset="0%" stop-color="#fde047" />
+        <stop offset="100%" stop-color="#ea580c" />
       </linearGradient>
     </defs>
   `;
@@ -102,7 +102,7 @@ export const getHeroWeatherSVG = (iconCode = "02d", size = 140) => {
 
   const moonMarkup = isNight && (isClear || isFewClouds || isRain)
     ? `<g>
-         <circle cx="${isClear ? 74 : 96}" cy="${isClear ? 66 : 46}" r="36" fill="#fef08a" opacity="0.14" />
+         <circle cx="${isClear ? 74 : 96}" cy="${isClear ? 66 : 46}" r="36" fill="#f59e0b" opacity="0.18" />
          <path d="M ${isClear ? 84 : 102} ${isClear ? 40 : 24} A 26 26 0 1 0 ${isClear ? 102 : 118} ${isClear ? 82 : 62} A 20 20 0 1 1 ${isClear ? 84 : 102} ${isClear ? 40 : 24} Z" fill="url(#${uid}_moon)" />
        </g>`
     : "";

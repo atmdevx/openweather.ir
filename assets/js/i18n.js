@@ -102,7 +102,7 @@ export const translateWeatherMain = (condition, lang = "en") => {
 
 export const DICT = {
   en: {
-    docTitle: "openweather",
+    docTitle: "OpenWeather",
     headerContextDefault: "Global Weather Overview",
     railOverview: "Overview",
     railMap: "Weather Map",
@@ -182,7 +182,7 @@ export const DICT = {
     geoFailedToast: "Could not detect your location. Showing London instead.",
   },
   fa: {
-    docTitle: "اوپن‌ودر · وضعیت آب‌وهوا",
+    docTitle: "OpenWeather · وضعیت آب‌وهوا",
     headerContextDefault: "نمای کلی آب‌وهوای جهان",
     railOverview: "نمای کلی",
     railMap: "نقشه آب‌وهوا",
