@@ -734,6 +734,7 @@ html.dark .hero-sky-clouds {
 }
 
 .hero-weather-art {
+  direction: ltr;
   filter: drop-shadow(0 12px 20px rgba(15, 23, 42, 0.14));
 }
 

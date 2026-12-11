@@ -44,6 +44,8 @@ export const WORLD_CONTINENT_PATHS = [
   "M 784 280 L 794 286 L 776 304 L 770 296 Z",
 ];
 
+let heroSvgCounter = 0;
+
 /**
  * Volumetric layered weather SVG for Hero and Dark Highlight cards
  */
@@ -56,7 +58,7 @@ export const getHeroWeatherSVG = (iconCode = "02d", size = 140) => {
   const isThunder = iconCode.startsWith("11");
   const isSnow = iconCode.startsWith("13");
 
-  const uid = `w_${iconCode}_${Math.random().toString(36).slice(2, 6)}`;
+  const uid = `w_${iconCode}_${++heroSvgCounter}`;
 
   const sunOrb = `
     <defs>
@@ -74,20 +76,27 @@ export const getHeroWeatherSVG = (iconCode = "02d", size = 140) => {
         <stop offset="0%" stop-color="#f8fafc" />
         <stop offset="100%" stop-color="#bfdbfe" />
       </linearGradient>
-      <linearGradient id="${uid}_moon" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#fde047" />
-        <stop offset="100%" stop-color="#ea580c" />
+      <radialGradient id="${uid}_moonHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.42" />
+        <stop offset="55%" stop-color="#60a5fa" stop-opacity="0.14" />
+        <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="${uid}_moon" x1="0.15" y1="0.05" x2="0.9" y2="0.95">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="48%" stop-color="#bae6fd" />
+        <stop offset="100%" stop-color="#0ea5e9" />
       </linearGradient>
     </defs>
   `;
 
   const sunMarkup = !isNight && (isClear || isFewClouds || isRain)
     ? `<g>
-         <circle cx="${isClear ? 74 : 96}" cy="${isClear ? 68 : 48}" r="${isClear ? 34 : 26}" fill="url(#${uid}_sun)" />
          ${
            isClear
-             ? `<circle cx="74" cy="68" r="46" fill="#fde047" opacity="0.22" />`
-             : `<g stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round">
+             ? `<circle cx="74" cy="68" r="46" fill="#fde047" opacity="0.24" />
+                <circle cx="74" cy="68" r="34" fill="url(#${uid}_sun)" />`
+             : `<circle cx="96" cy="48" r="26" fill="url(#${uid}_sun)" />
+                <g stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round">
                   <line x1="96" y1="12" x2="96" y2="18" />
                   <line x1="96" y1="78" x2="96" y2="84" />
                   <line x1="60" y1="48" x2="66" y2="48" />
@@ -101,10 +110,33 @@ export const getHeroWeatherSVG = (iconCode = "02d", size = 140) => {
     : "";
 
   const moonMarkup = isNight && (isClear || isFewClouds || isRain)
-    ? `<g>
-         <circle cx="${isClear ? 74 : 96}" cy="${isClear ? 66 : 46}" r="36" fill="#f59e0b" opacity="0.18" />
-         <path d="M ${isClear ? 84 : 102} ${isClear ? 40 : 24} A 26 26 0 1 0 ${isClear ? 102 : 118} ${isClear ? 82 : 62} A 20 20 0 1 1 ${isClear ? 84 : 102} ${isClear ? 40 : 24} Z" fill="url(#${uid}_moon)" />
-       </g>`
+    ? isClear
+      ? `<g>
+           <circle cx="70" cy="68" r="52" fill="url(#${uid}_moonHalo)" />
+           <g transform="translate(68, 68) rotate(-20)">
+             <path d="M 8 -31 A 32 32 0 1 0 8 31 A 35.7 35.7 0 0 1 8 -31 Z"
+                   fill="url(#${uid}_moon)"
+                   stroke="#0284c7"
+                   stroke-width="1.2"
+                   stroke-opacity="0.4"
+                   stroke-linejoin="round" />
+           </g>
+           <path d="M 98 34 L 100.5 41.5 L 108 44 L 100.5 46.5 L 98 54 L 95.5 46.5 L 88 44 L 95.5 41.5 Z" fill="#fbbf24" />
+           <path d="M 111 58 L 112.4 62 L 116.5 63.5 L 112.4 65 L 111 69 L 109.6 65 L 105.5 63.5 L 109.6 62 Z" fill="#fde047" />
+           <circle cx="38" cy="40" r="2.2" fill="#fbbf24" opacity="0.85" />
+         </g>`
+      : `<g>
+           <circle cx="95" cy="44" r="36" fill="url(#${uid}_moonHalo)" />
+           <g transform="translate(94, 44) rotate(-20) scale(0.68)">
+             <path d="M 8 -31 A 32 32 0 1 0 8 31 A 35.7 35.7 0 0 1 8 -31 Z"
+                   fill="url(#${uid}_moon)"
+                   stroke="#0284c7"
+                   stroke-width="1.5"
+                   stroke-opacity="0.4"
+                   stroke-linejoin="round" />
+           </g>
+           <path d="M 114 20 L 115.6 24.4 L 120 26 L 115.6 27.6 L 114 32 L 112.4 27.6 L 108 26 L 112.4 24.4 Z" fill="#fbbf24" />
+         </g>`
     : "";
 
   const cloudMarkup = !isClear
